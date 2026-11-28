@@ -42,4 +42,68 @@ export class NotesPage {
     this.notes.set(data.notes);
     this.folders.set(data.folders);
   }
+
+  createNote(): void {
+
+    const newNote: Note = {
+      id: crypto.randomUUID(),
+      folderId: this.selectedFolderId(),
+      title: '',
+      content: '',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+  
+    this.notes.update(notes => [...notes, newNote]);
+  
+    this.selectedNoteId.set(newNote.id);
+  
+    this.storageService.saveData({
+      version: 1,
+      notes: this.notes(),
+      folders: this.folders(),
+    });
+  
+  }
+
+  selectNote(noteId: string): void {
+    this.selectedNoteId.set(noteId);
+  }
+
+  updateNote(changes: Partial<Note>): void {
+
+    const noteId = this.selectedNoteId();
+  
+    if (!noteId) {
+      return;
+    }
+  
+    this.notes.update(notes =>
+      notes.map(note =>
+        note.id === noteId
+          ? {
+              ...note,
+              ...changes,
+              updatedAt: new Date().toISOString(),
+            }
+          : note
+      )
+    );
+  
+    this.storageService.saveData({
+      version: 1,
+      notes: this.notes(),
+      folders: this.folders(),
+    });
+  
+  }
+
+  saveCurrentNote(): void {
+    this.storageService.saveData({
+      version: 1,
+      notes: this.notes(),
+      folders: this.folders(),
+    });
+  
+  }
 }

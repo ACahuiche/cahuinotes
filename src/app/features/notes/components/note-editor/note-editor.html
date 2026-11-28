@@ -1,49 +1,83 @@
 <section class="editor-container">
 
+  @if (note(); as currentNote) {
+
     <header class="editor-header">
-  
+
       <div class="note-tab">
         <span class="tab-icon">✎</span>
-        <span>Nueva nota</span>
+
+        <span>
+          {{ currentNote.title || 'Nueva nota' }}
+        </span>
+
         <span class="tab-close">×</span>
       </div>
-  
+
       <div class="editor-actions">
-  
-        <button class="editor-button primary">
+
+        <button
+          class="editor-button primary"
+          (click)="saveRequested.emit()"
+        >
           Guardar
         </button>
-  
+
         <button class="editor-button">
           Nueva
         </button>
-  
+
         <button class="editor-button">
           Cerrar
         </button>
-  
+
       </div>
-  
+
     </header>
-  
+
     <article class="editor-content">
-  
+
       <input
         type="text"
         class="note-title"
         placeholder="Título de tu nota"
+        [value]="currentNote.title"
+        (input)="updateTitle($event)"
       />
-  
+
       <textarea
         class="note-text"
         placeholder="Comienza a escribir..."
+        [value]="currentNote.content"
+        (input)="updateContent($event)"
       ></textarea>
-  
+
     </article>
-  
+
     <footer class="editor-footer">
-      <span>Sin guardar</span>
-      <span>0 caracteres</span>
+
+      <span>Guardado automáticamente</span>
+
+      <span>
+        {{ currentNote.content.length }} caracteres
+      </span>
+
     </footer>
-  
-  </section>
+
+  } @else {
+
+    <div class="empty-editor">
+
+      <div class="empty-editor-icon">✎</div>
+
+      <h2>Cosank Notes</h2>
+
+      <p>
+        Selecciona una nota o crea una nueva para comenzar a escribir.
+      </p>
+
+    </div>
+
+  }
+
+</section>

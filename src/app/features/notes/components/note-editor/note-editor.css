@@ -123,3 +123,41 @@
     color: #827a8b;
     font-size: 11px;
   }
+
+  .empty-editor {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 32px;
+    text-align: center;
+  }
+  
+  .empty-editor-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70px;
+    height: 70px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    background-color: #393044;
+    color: #b89ae4;
+    font-size: 32px;
+  }
+  
+  .empty-editor h2 {
+    margin: 0 0 10px;
+    color: #e5d5fa;
+    font-size: 24px;
+  }
+  
+  .empty-editor p {
+    max-width: 350px;
+    margin: 0;
+    color: #827a8b;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
