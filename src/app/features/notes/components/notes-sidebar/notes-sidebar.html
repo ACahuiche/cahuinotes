@@ -14,7 +14,7 @@
       Nueva nota
     </button>
 
-    <button class="action-button secondary">
+    <button class="action-button secondary" (click)="folderCreateRequested.emit()">
       <span>＋</span>
       Nueva carpeta
     </button>
@@ -26,12 +26,31 @@
     <div class="section-header">
       <span>CARPETAS</span>
     </div>
-
-    <div class="folder-placeholder">
-      <span>📁</span>
-      <span>Tus carpetas aparecerán aquí</span>
-    </div>
-
+  
+    @if (folders().length === 0) {
+  
+      <div class="folder-placeholder">
+        <span>📁</span>
+        <span>Tus carpetas aparecerán aquí</span>
+      </div>
+  
+    } @else {
+  
+      <div class="folders-list">
+  
+        @for (folder of folders(); track folder.id) {
+  
+          <button class="folder-item">
+            <span>📁</span>
+            <span>{{ folder.name }}</span>
+          </button>
+  
+        }
+  
+      </div>
+  
+    }
+  
   </section>
 
   <section class="notes-section">
@@ -40,49 +59,37 @@
       <span>NOTAS</span>
     </div>
 
-    <section class="notes-section">
+    @if (notes().length === 0) {
 
-      <div class="section-header">
-        <span>NOTAS</span>
-      </div>
-    
-      @if (notes().length === 0) {
-    
-        <div class="notes-placeholder">
-          <span>No tienes notas todavía</span>
-        </div>
-    
-      } @else {
-    
-        <div class="notes-list">
-    
-          @for (note of notes(); track note.id) {
-    
-            <button
-              class="note-item"
-              [class.active]="selectedNoteId() === note.id"
-              (click)="noteSelected.emit(note.id)"
-            >
-    
-              <span class="note-item-icon">✎</span>
-    
-              <span class="note-item-title">
-                {{
-                  note.title.length > 27
-                    ? note.title.slice(0, 26) + '…'
-                    : note.title || 'Nueva nota'
-                }}
-              </span>
-    
-            </button>
-    
-          }
-    
-        </div>
-    
+    <div class="notes-placeholder">
+      <span>No tienes notas todavía</span>
+    </div>
+
+    } @else {
+
+    <div class="notes-list">
+
+      @for (note of notes(); track note.id) {
+
+      <button class="note-item" [class.active]="selectedNoteId() === note.id" (click)="noteSelected.emit(note.id)">
+
+        <span class="note-item-icon">✎</span>
+
+        <span class="note-item-title">
+          {{
+          note.title.length > 27
+          ? note.title.slice(0, 26) + '…'
+          : note.title || 'Nueva nota'
+          }}
+        </span>
+
+      </button>
+
       }
-    
-    </section>
+
+    </div>
+
+    }
 
   </section>
 

@@ -131,4 +131,24 @@ export class NotesPage {
   closeNote(): void {
     this.selectedNoteId.set(null);
   }
+
+  createFolder(): void {
+    const folderName = prompt('Nombre de la carpeta:');
+  
+    if (!folderName?.trim()) return;
+  
+    const newFolder: NoteFolder = {
+      id: crypto.randomUUID(),
+      name: folderName.trim(),
+      createdAt: new Date().toISOString(),
+    };
+  
+    this.folders.update(folders => [...folders, newFolder]);
+  
+    this.storageService.saveData({
+      version: 1,
+      notes: this.notes(),
+      folders: this.folders(),
+    });
+  }
 }

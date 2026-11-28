@@ -1,5 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { Note } from '../../../../core/models/note.model';
+import { NoteFolder } from '../../../../core/models/note-folder.model';
 
 @Component({
   selector: 'app-notes-sidebar',
@@ -9,8 +10,10 @@ import { Note } from '../../../../core/models/note.model';
 })
 export class NotesSidebar {
   notes = input<Note[]>([]);
+  folders = input<NoteFolder[]>([]);
   selectedNoteId = input<string | null>(null);
 
   newNoteRequested = output<void>();
+  folderCreateRequested = output<void>();
   noteSelected = output<string>();
 }
