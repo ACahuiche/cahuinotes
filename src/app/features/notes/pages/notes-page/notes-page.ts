@@ -98,6 +98,28 @@ export class NotesPage {
   
   }
 
+  deleteNote(): void {
+    const noteId = this.selectedNoteId();
+  
+    if (!noteId) {
+      return;
+    }
+  
+    this.notes.update(notes =>
+      notes.filter(note => note.id !== noteId)
+    );
+  
+    this.selectedNoteId.set(
+      this.notes().at(-1)?.id ?? null
+    );
+  
+    this.storageService.saveData({
+      version: 1,
+      notes: this.notes(),
+      folders: this.folders(),
+    });
+  }
+
   saveCurrentNote(): void {
     this.storageService.saveData({
       version: 1,

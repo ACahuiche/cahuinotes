@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { Note } from '../../../../core/models/note.model';
 
 @Component({
@@ -10,7 +10,10 @@ import { Note } from '../../../../core/models/note.model';
 export class NoteEditor {
   note = input<Note | null>(null);
   saveRequested = output<void>();
+  deleteRequested = output<void>();
   noteChange = output<Partial<Note>>();
+
+  showDeleteConfirmation = signal(false);
 
   updateTitle(event: Event): void {
     const inputElement = event.target as HTMLInputElement;
@@ -26,5 +29,18 @@ export class NoteEditor {
     this.noteChange.emit({
       content: textareaElement.value,
     });
+  }
+
+  confirmDelete(): void {
+    this.showDeleteConfirmation.set(true);
+  }
+
+  requestDelete(): void {
+    this.showDeleteConfirmation.set(false);
+    this.deleteRequested.emit();
+  }
+  
+  cancelDelete(): void {
+    this.showDeleteConfirmation.set(false);
   }
 }

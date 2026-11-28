@@ -1,3 +1,4 @@
+
 <section class="editor-container">
 
   @if (note(); as currentNote) {
@@ -16,10 +17,7 @@
 
       <div class="editor-actions">
 
-        <button
-          class="editor-button primary"
-          (click)="saveRequested.emit()"
-        >
+        <button class="editor-button primary" (click)="saveRequested.emit()">
           Guardar
         </button>
 
@@ -29,6 +27,10 @@
 
         <button class="editor-button">
           Cerrar
+        </button>
+
+        <button class="editor-button" (click)="confirmDelete()">
+          Eliminar
         </button>
 
       </div>
@@ -75,6 +77,47 @@
       <p>
         Selecciona una nota o crea una nueva para comenzar a escribir.
       </p>
+
+    </div>
+
+  }
+
+  @if (showDeleteConfirmation()) {
+
+    <div class="confirmation-overlay">
+
+      <div class="confirmation-dialog">
+
+        <div class="confirmation-icon">
+          ⚠
+        </div>
+
+        <h2>¿Eliminar esta nota?</h2>
+
+        <p>
+          Esta acción eliminará permanentemente la nota.
+          No podrás recuperarla después.
+        </p>
+
+        <div class="confirmation-actions">
+
+          <button
+            class="editor-button"
+            (click)="cancelDelete()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            class="editor-button danger"
+            (click)="requestDelete()"
+          >
+            Eliminar
+          </button>
+
+        </div>
+
+      </div>
 
     </div>
 
