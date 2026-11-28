@@ -126,6 +126,9 @@ export class NotesPage {
       notes: this.notes(),
       folders: this.folders(),
     });
-  
+  }
+
+  closeNote(): void {
+    this.selectedNoteId.set(null);
   }
 }

@@ -9,9 +9,10 @@ import { Note } from '../../../../core/models/note.model';
 })
 export class NoteEditor {
   note = input<Note | null>(null);
+  noteChange = output<Partial<Note>>();
   saveRequested = output<void>();
   deleteRequested = output<void>();
-  noteChange = output<Partial<Note>>();
+  closeRequested = output<void>();
 
   showDeleteConfirmation = signal(false);
 

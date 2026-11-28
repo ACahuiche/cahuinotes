@@ -12,7 +12,7 @@
           {{ currentNote.title || 'Nueva nota' }}
         </span>
 
-        <span class="tab-close">×</span>
+        <span class="tab-close" (click)="closeRequested.emit()">×</span>
       </div>
 
       <div class="editor-actions">
@@ -21,11 +21,7 @@
           Guardar
         </button>
 
-        <button class="editor-button">
-          Nueva
-        </button>
-
-        <button class="editor-button">
+        <button class="editor-button" (click)="closeRequested.emit()">
           Cerrar
         </button>
 
