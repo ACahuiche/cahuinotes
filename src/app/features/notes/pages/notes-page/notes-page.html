@@ -1,0 +1,17 @@
+<main class="notes-container">
+
+  <app-notes-sidebar [notes]="notes()" 
+  [selectedNoteId]="selectedNoteId()" 
+  (newNoteRequested)="createNote()"
+  (noteSelected)="selectNote($event)" 
+  [folders]="folders()" 
+  (folderCreateRequested)="createFolder()" />
+
+  <app-note-editor 
+  [note]="selectedNote()" 
+  (noteChange)="updateNote($event)" 
+  (saveRequested)="saveCurrentNote()"
+  (deleteRequested)="deleteNote()" 
+  (closeRequested)="closeNote()" />
+
+</main>

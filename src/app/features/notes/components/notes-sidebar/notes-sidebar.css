@@ -1,0 +1,156 @@
+:host {
+    display: block;
+    width: 280px;
+    min-width: 280px;
+    height: 100%;
+  }
+  
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 20px 16px;
+    box-sizing: border-box;
+    background-color: #1d1b24;
+    border-right: 1px solid #393440;
+    color: #e6e0ed;
+  }
+  
+  .sidebar-header {
+    margin-bottom: 28px;
+  }
+  
+  .app-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .brand-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: #69469b;
+    color: white;
+    font-size: 22px;
+  }
+  
+  .app-brand h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  .sidebar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .action-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #7652aa;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .action-button:hover {
+    background-color: #8964bd;
+  }
+  
+  .action-button.secondary {
+    background-color: #302b39;
+    color: #d8c8ee;
+  }
+  
+  .action-button.secondary:hover {
+    background-color: #3d3548;
+  }
+  
+  .folders-section,
+  .notes-section {
+    margin-top: 30px;
+  }
+  
+  .section-header {
+    margin-bottom: 12px;
+    color: #958ba2;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  
+  .folder-placeholder,
+  .notes-placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 8px;
+    color: #77717f;
+    font-size: 12px;
+  }
+  
+  .notes-section {
+    flex: 1;
+    overflow-y: auto;
+  }
+  
+  .sidebar-footer {
+    display: flex;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid #393440;
+  }
+  
+  .footer-button {
+    flex: 1;
+    padding: 9px;
+    border: 1px solid #393440;
+    border-radius: 7px;
+    background-color: transparent;
+    color: #bcb2c9;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  
+  .footer-button:hover {
+    background-color: #302b39;
+    color: #e6e0ed;
+  }
+
+  .folders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .folder-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 8px;
+    border: none;
+    border-radius: 7px;
+    background-color: transparent;
+    color: #d8c8ee;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .folder-item:hover {
+    background-color: #302b39;
+  }

@@ -1,0 +1,122 @@
+
+<section class="editor-container">
+
+  @if (note(); as currentNote) {
+
+    <header class="editor-header">
+
+      <div class="note-tab">
+        <span class="tab-icon">✎</span>
+
+        <span>
+          {{ currentNote.title || 'Nueva nota' }}
+        </span>
+
+        <span class="tab-close" (click)="closeRequested.emit()">×</span>
+      </div>
+
+      <div class="editor-actions">
+
+        <button class="editor-button primary" (click)="saveRequested.emit()">
+          Guardar
+        </button>
+
+        <button class="editor-button" (click)="closeRequested.emit()">
+          Cerrar
+        </button>
+
+        <button class="editor-button" (click)="confirmDelete()">
+          Eliminar
+        </button>
+
+      </div>
+
+    </header>
+
+    <article class="editor-content">
+
+      <input
+        type="text"
+        class="note-title"
+        placeholder="Título de tu nota"
+        [value]="currentNote.title"
+        (input)="updateTitle($event)"
+      />
+
+      <textarea
+        class="note-text"
+        placeholder="Comienza a escribir..."
+        [value]="currentNote.content"
+        (input)="updateContent($event)"
+      ></textarea>
+
+    </article>
+
+    <footer class="editor-footer">
+
+      <span>Guardado automáticamente</span>
+
+      <span>
+        {{ currentNote.content.length }} caracteres
+      </span>
+
+    </footer>
+
+  } @else {
+
+    <div class="empty-editor">
+
+      <div class="empty-editor-icon">✎</div>
+
+      <h2>Cahui Notes</h2>
+
+      <p>
+        Selecciona una nota o crea una nueva para comenzar a escribir.
+      </p>
+
+    </div>
+
+  }
+
+  @if (showDeleteConfirmation()) {
+
+    <div class="confirmation-overlay">
+
+      <div class="confirmation-dialog">
+
+        <div class="confirmation-icon">
+          ⚠
+        </div>
+
+        <h2>¿Eliminar esta nota?</h2>
+
+        <p>
+          Esta acción eliminará permanentemente la nota.
+          No podrás recuperarla después.
+        </p>
+
+        <div class="confirmation-actions">
+
+          <button
+            class="editor-button"
+            (click)="cancelDelete()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            class="editor-button danger"
+            (click)="requestDelete()"
+          >
+            Eliminar
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</section>
