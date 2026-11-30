@@ -16,6 +16,7 @@
 
   <app-note-editor 
   [note]="selectedNote()" 
+  [folders]="folders()"
   (noteChange)="updateNote($event)" 
   (saveRequested)="saveCurrentNote()"
   (deleteRequested)="deleteNote()" 
