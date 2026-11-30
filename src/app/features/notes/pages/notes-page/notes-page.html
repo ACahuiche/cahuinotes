@@ -1,6 +1,6 @@
 <main class="notes-container">
 
-  <app-notes-sidebar 
+  <app-notes-sidebar
   [notes]="filteredNotes()"
   [folders]="folders()"
   [selectedNoteId]="selectedNoteId()"
@@ -12,7 +12,9 @@
   (viewSelected)="selectView($event)"
   (folderSelected)="selectFolder($event)"
   (folderRenameRequested)="renameFolder($event)"
-  (folderDeleteRequested)="deleteFolder($event)" />
+  (folderDeleteRequested)="deleteFolder($event)"
+  (exportRequested)="exportData()"
+  (importRequested)="importData($event)"/>
 
   <app-note-editor 
   [note]="selectedNote()" 

@@ -1,9 +1,11 @@
+
 import { Component, computed, signal } from '@angular/core';
 import { NotesSidebar } from '../../components/notes-sidebar/notes-sidebar';
 import { NoteEditor } from '../../components/note-editor/note-editor';
 
 import { Note } from '../../../../core/models/note.model';
 import { NoteFolder } from '../../../../core/models/note-folder.model';
+import { NotesData } from '../../../../core/models/notes-data.model';
 import { NotesStorage } from '../../../../core/services/notes-storage';
 
 @Component({
@@ -68,14 +70,9 @@ export class NotesPage {
     };
 
     this.notes.update(notes => [...notes, newNote]);
-
     this.selectedNoteId.set(newNote.id);
 
-    this.storageService.saveData({
-      version: 1,
-      notes: this.notes(),
-      folders: this.folders(),
-    });
+    this.saveData();
   }
 
   selectNote(noteId: string): void {
@@ -101,11 +98,7 @@ export class NotesPage {
       )
     );
 
-    this.storageService.saveData({
-      version: 1,
-      notes: this.notes(),
-      folders: this.folders(),
-    });
+    this.saveData();
   }
 
   deleteNote(): void {
@@ -119,23 +112,13 @@ export class NotesPage {
       notes.filter(note => note.id !== noteId)
     );
 
-    this.selectedNoteId.set(
-      this.notes().at(-1)?.id ?? null
-    );
+    this.selectedNoteId.set(this.notes().at(-1)?.id ?? null);
 
-    this.storageService.saveData({
-      version: 1,
-      notes: this.notes(),
-      folders: this.folders(),
-    });
+    this.saveData();
   }
 
   saveCurrentNote(): void {
-    this.storageService.saveData({
-      version: 1,
-      notes: this.notes(),
-      folders: this.folders(),
-    });
+    this.saveData();
   }
 
   closeNote(): void {
@@ -157,11 +140,7 @@ export class NotesPage {
 
     this.folders.update(folders => [...folders, newFolder]);
 
-    this.storageService.saveData({
-      version: 1,
-      notes: this.notes(),
-      folders: this.folders(),
-    });
+    this.saveData();
   }
 
   renameFolder(folderId: string): void {
@@ -185,32 +164,28 @@ export class NotesPage {
       )
     );
 
-    this.storageService.saveData({
-      version: 1,
-      notes: this.notes(),
-      folders: this.folders(),
-    });
+    this.saveData();
   }
 
   deleteFolder(folderId: string): void {
     const folder = this.folders().find(folder => folder.id === folderId);
-  
+
     if (!folder) {
       return;
     }
-  
+
     const confirmed = confirm(
       `¿Estás seguro de que deseas eliminar la carpeta "${folder.name}"?\n\nLas notas que contiene se conservarán en "Sin carpeta".`
     );
-  
+
     if (!confirmed) {
       return;
     }
-  
+
     this.folders.update(folders =>
       folders.filter(currentFolder => currentFolder.id !== folderId)
     );
-  
+
     this.notes.update(notes =>
       notes.map(note =>
         note.folderId === folderId
@@ -218,18 +193,14 @@ export class NotesPage {
           : note
       )
     );
-  
+
     if (this.selectedFolderId() === folderId) {
       this.selectedFolderId.set(null);
       this.selectedView.set('unfiled');
       this.selectedNoteId.set(null);
     }
-  
-    this.storageService.saveData({
-      version: 1,
-      notes: this.notes(),
-      folders: this.folders(),
-    });
+
+    this.saveData();
   }
 
   selectView(view: 'all' | 'unfiled'): void {
@@ -242,5 +213,114 @@ export class NotesPage {
     this.selectedFolderId.set(folderId);
     this.selectedView.set('all');
     this.selectedNoteId.set(null);
+  }
+
+  exportData(): void {
+    const data: NotesData = {
+      version: 1,
+      notes: this.notes(),
+      folders: this.folders(),
+    };
+
+    const json = JSON.stringify(data, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'cosank-notes-backup.json';
+    link.click();
+
+    URL.revokeObjectURL(url);
+  }
+
+  async importData(file: File): Promise<void> {
+    try {
+      const content = await file.text();
+      const parsedData: unknown = JSON.parse(content);
+
+      if (!this.isNotesData(parsedData)) {
+        alert('El archivo JSON no tiene un formato válido de Cosank Notes.');
+        return;
+      }
+
+      const confirmed = confirm(
+        `Se importarán ${parsedData.notes.length} notas y ${parsedData.folders.length} carpetas.\n\nEsto reemplazará los datos actuales. ¿Deseas continuar?`
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      this.notes.set(parsedData.notes);
+      this.folders.set(parsedData.folders);
+
+      this.selectedNoteId.set(null);
+      this.selectedFolderId.set(null);
+      this.selectedView.set('all');
+
+      this.saveData();
+
+      alert('¡Tus notas y carpetas se importaron correctamente!');
+    } catch {
+      alert('No fue posible leer el archivo. Comprueba que sea un JSON válido.');
+    }
+  }
+
+  private saveData(): void {
+    this.storageService.saveData({
+      version: 1,
+      notes: this.notes(),
+      folders: this.folders(),
+    });
+  }
+
+  private isNotesData(data: unknown): data is NotesData {
+    if (typeof data !== 'object' || data === null) {
+      return false;
+    }
+
+    const candidate = data as Record<string, unknown>;
+
+    if (
+      candidate['version'] !== 1 ||
+      !Array.isArray(candidate['notes']) ||
+      !Array.isArray(candidate['folders'])
+    ) {
+      return false;
+    }
+
+    const validNotes = candidate['notes'].every((note: unknown) => {
+      if (typeof note !== 'object' || note === null) {
+        return false;
+      }
+
+      const item = note as Record<string, unknown>;
+
+      return (
+        typeof item['id'] === 'string' &&
+        (typeof item['folderId'] === 'string' || item['folderId'] === null) &&
+        typeof item['title'] === 'string' &&
+        typeof item['content'] === 'string' &&
+        typeof item['createdAt'] === 'string' &&
+        typeof item['updatedAt'] === 'string'
+      );
+    });
+
+    const validFolders = candidate['folders'].every((folder: unknown) => {
+      if (typeof folder !== 'object' || folder === null) {
+        return false;
+      }
+
+      const item = folder as Record<string, unknown>;
+
+      return (
+        typeof item['id'] === 'string' &&
+        typeof item['name'] === 'string' &&
+        typeof item['createdAt'] === 'string'
+      );
+    });
+
+    return validNotes && validFolders;
   }
 }

@@ -35,6 +35,9 @@ export class NotesSidebar {
 
   openFolderMenuId = signal<string | null>(null);
 
+  exportRequested = output<void>();
+  importRequested = output<File>();
+
   toggleFolderMenu(folderId: string): void {
     this.openFolderMenuId.update(currentId =>
       currentId === folderId ? null : folderId
@@ -43,5 +46,16 @@ export class NotesSidebar {
 
   closeFolderMenu(): void {
     this.openFolderMenuId.set(null);
+  }
+
+  onImportFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+
+    if (file) {
+      this.importRequested.emit(file);
+    }
+
+    input.value = '';
   }
 }
