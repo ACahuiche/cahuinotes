@@ -21,36 +21,54 @@
 
   </section>
 
+  <section class="navigation-section">
+
+    <button class="navigation-item" [class.active]="selectedView() === 'all'" (click)="viewSelected.emit('all')">
+      <span>▤</span>
+      <span>Todas las notas</span>
+    </button>
+
+    <button class="navigation-item" [class.active]="selectedView() === 'unfiled'"
+      (click)="viewSelected.emit('unfiled')">
+      <span>📄</span>
+      <span>Sin carpeta</span>
+    </button>
+
+  </section>
+
   <section class="folders-section">
 
     <div class="section-header">
       <span>CARPETAS</span>
     </div>
-  
+
     @if (folders().length === 0) {
-  
-      <div class="folder-placeholder">
-        <span>📁</span>
-        <span>Tus carpetas aparecerán aquí</span>
-      </div>
-  
+
+    <div class="folder-placeholder">
+      <span>📁</span>
+      <span>Tus carpetas aparecerán aquí</span>
+    </div>
+
     } @else {
-  
-      <div class="folders-list">
-  
-        @for (folder of folders(); track folder.id) {
-  
-          <button class="folder-item">
-            <span>📁</span>
-            <span>{{ folder.name }}</span>
-          </button>
-  
-        }
-  
-      </div>
-  
+
+    <div class="folders-list">
+
+      @for (folder of folders(); track folder.id) {
+
+      <button 
+        class="folder-item" 
+        [class.active]="selectedFolderId() === folder.id"
+        (click)="folderSelected.emit(folder.id)">
+        <span>📁</span>
+        <span>{{ folder.name }}</span>
+      </button>
+
+      }
+
+    </div>
+
     }
-  
+
   </section>
 
   <section class="notes-section">

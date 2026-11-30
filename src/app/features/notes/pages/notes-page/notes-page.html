@@ -1,11 +1,16 @@
 <main class="notes-container">
 
-  <app-notes-sidebar [notes]="notes()" 
-  [selectedNoteId]="selectedNoteId()" 
+  <app-notes-sidebar 
+  [notes]="filteredNotes()"
+  [folders]="folders()"
+  [selectedNoteId]="selectedNoteId()"
+  [selectedFolderId]="selectedFolderId()"
+  [selectedView]="selectedView()"
   (newNoteRequested)="createNote()"
-  (noteSelected)="selectNote($event)" 
-  [folders]="folders()" 
-  (folderCreateRequested)="createFolder()" />
+  (folderCreateRequested)="createFolder()"
+  (noteSelected)="selectNote($event)"
+  (viewSelected)="selectView($event)"
+  (folderSelected)="selectFolder($event)" />
 
   <app-note-editor 
   [note]="selectedNote()" 

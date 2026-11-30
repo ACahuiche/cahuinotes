@@ -22,6 +22,7 @@ export class NotesPage {
 
   selectedNoteId = signal<string | null>(null);
   selectedFolderId = signal<string | null>(null);
+  selectedView = signal<'all' | 'unfiled'>('all');
 
   selectedNote = computed(() => {
 
@@ -32,6 +33,22 @@ export class NotesPage {
     }
 
     return this.notes().find(note => note.id === noteId) ?? null;
+  });
+
+  filteredNotes = computed(() => {
+    const notes = this.notes();
+    const folderId = this.selectedFolderId();
+    const view = this.selectedView();
+  
+    if (folderId !== null) {
+      return notes.filter(note => note.folderId === folderId);
+    }
+  
+    if (view === 'unfiled') {
+      return notes.filter(note => note.folderId === null);
+    }
+  
+    return notes;
   });
 
   constructor(storageService: NotesStorage) {
@@ -150,5 +167,17 @@ export class NotesPage {
       notes: this.notes(),
       folders: this.folders(),
     });
+  }
+
+  selectView(view: 'all' | 'unfiled'): void {
+    this.selectedView.set(view);
+    this.selectedFolderId.set(null);
+    this.selectedNoteId.set(null);
+  }
+  
+  selectFolder(folderId: string): void {
+    this.selectedFolderId.set(folderId);
+    this.selectedView.set('all');
+    this.selectedNoteId.set(null);
   }
 }

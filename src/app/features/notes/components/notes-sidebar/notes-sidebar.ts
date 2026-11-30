@@ -11,9 +11,16 @@ import { NoteFolder } from '../../../../core/models/note-folder.model';
 export class NotesSidebar {
   notes = input<Note[]>([]);
   folders = input<NoteFolder[]>([]);
+
   selectedNoteId = input<string | null>(null);
+  selectedFolderId = input<string | null>(null);
+
+  selectedView = input<'all' | 'unfiled'>('all');
 
   newNoteRequested = output<void>();
   folderCreateRequested = output<void>();
   noteSelected = output<string>();
+
+  viewSelected = output<'all' | 'unfiled'>();
+  folderSelected = output<string>();
 }
