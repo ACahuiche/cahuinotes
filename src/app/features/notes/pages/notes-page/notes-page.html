@@ -10,7 +10,9 @@
   (folderCreateRequested)="createFolder()"
   (noteSelected)="selectNote($event)"
   (viewSelected)="selectView($event)"
-  (folderSelected)="selectFolder($event)" />
+  (folderSelected)="selectFolder($event)"
+  (folderRenameRequested)="renameFolder($event)"
+  (folderDeleteRequested)="deleteFolder($event)" />
 
   <app-note-editor 
   [note]="selectedNote()" 

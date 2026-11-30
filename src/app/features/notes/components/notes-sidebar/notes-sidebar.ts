@@ -1,4 +1,5 @@
-import { Component, input, output } from '@angular/core';
+
+import { Component, computed, input, output, signal } from '@angular/core';
 import { Note } from '../../../../core/models/note.model';
 import { NoteFolder } from '../../../../core/models/note-folder.model';
 
@@ -17,10 +18,30 @@ export class NotesSidebar {
 
   selectedView = input<'all' | 'unfiled'>('all');
 
+  sortedFolders = computed(() =>
+    [...this.folders()].sort((a, b) =>
+      a.name.localeCompare(b.name, 'es', { sensitivity: 'base' })
+    )
+  );
+
   newNoteRequested = output<void>();
   folderCreateRequested = output<void>();
+  folderRenameRequested = output<string>();
+  folderDeleteRequested = output<string>();
   noteSelected = output<string>();
 
   viewSelected = output<'all' | 'unfiled'>();
   folderSelected = output<string>();
+
+  openFolderMenuId = signal<string | null>(null);
+
+  toggleFolderMenu(folderId: string): void {
+    this.openFolderMenuId.update(currentId =>
+      currentId === folderId ? null : folderId
+    );
+  }
+
+  closeFolderMenu(): void {
+    this.openFolderMenuId.set(null);
+  }
 }
