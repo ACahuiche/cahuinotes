@@ -1,156 +1,326 @@
-:host {
-    display: block;
-    width: 280px;
-    min-width: 280px;
-    height: 100%;
-  }
-  
-  .sidebar {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 20px 16px;
-    box-sizing: border-box;
-    background-color: #1d1b24;
-    border-right: 1px solid #393440;
-    color: #e6e0ed;
-  }
-  
-  .sidebar-header {
-    margin-bottom: 28px;
-  }
-  
-  .app-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  
-  .brand-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background-color: #69469b;
-    color: white;
-    font-size: 22px;
-  }
-  
-  .app-brand h1 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-  }
-  
-  .sidebar-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  
-  .action-button {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 11px 14px;
-    border: none;
-    border-radius: 8px;
-    background-color: #7652aa;
-    color: white;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-  
-  .action-button:hover {
-    background-color: #8964bd;
-  }
-  
-  .action-button.secondary {
-    background-color: #302b39;
-    color: #d8c8ee;
-  }
-  
-  .action-button.secondary:hover {
-    background-color: #3d3548;
-  }
-  
-  .folders-section,
-  .notes-section {
-    margin-top: 30px;
-  }
-  
-  .section-header {
-    margin-bottom: 12px;
-    color: #958ba2;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-  }
-  
-  .folder-placeholder,
-  .notes-placeholder {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 12px 8px;
-    color: #77717f;
-    font-size: 12px;
-  }
-  
-  .notes-section {
-    flex: 1;
-    overflow-y: auto;
-  }
-  
-  .sidebar-footer {
-    display: flex;
-    gap: 8px;
-    padding-top: 16px;
-    border-top: 1px solid #393440;
-  }
-  
-  .footer-button {
-    flex: 1;
-    padding: 9px;
-    border: 1px solid #393440;
-    border-radius: 7px;
-    background-color: transparent;
-    color: #bcb2c9;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  
-  .footer-button:hover {
-    background-color: #302b39;
-    color: #e6e0ed;
-  }
 
-  .folders-list {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  
-  .folder-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 9px 8px;
-    border: none;
-    border-radius: 7px;
-    background-color: transparent;
-    color: #d8c8ee;
-    font-size: 13px;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-  
-  .folder-item:hover {
-    background-color: #302b39;
-  }
+:host {
+  display: block;
+  width: 280px;
+  min-width: 280px;
+  height: 100%;
+  min-height: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 20px 16px;
+  box-sizing: border-box;
+  background-color: #1d1b24;
+  border-right: 1px solid #393440;
+  color: #e6e0ed;
+}
+
+.sidebar-header {
+  margin-bottom: 28px;
+  flex-shrink: 0;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: #69469b;
+  color: white;
+  font-size: 22px;
+}
+
+.app-brand h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #7652aa;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.action-button:hover {
+  background-color: #8964bd;
+}
+
+.action-button.secondary {
+  background-color: #302b39;
+  color: #d8c8ee;
+}
+
+.action-button.secondary:hover {
+  background-color: #3d3548;
+}
+
+.navigation-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 20px;
+  flex-shrink: 0;
+}
+
+.navigation-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 8px;
+  border: none;
+  border-radius: 7px;
+  background-color: transparent;
+  color: #d8c8ee;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.navigation-item:hover {
+  background-color: #302b39;
+}
+
+.navigation-item.active {
+  background-color: #40344f;
+  color: #c9aaff;
+}
+
+.folders-section,
+.notes-section {
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: 30px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #625473 transparent;
+}
+
+.section-header {
+  margin-bottom: 12px;
+  color: #958ba2;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.folder-placeholder,
+.notes-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 8px;
+  color: #77717f;
+  font-size: 12px;
+}
+
+.folders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.folder-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 7px;
+  transition: background-color 0.2s;
+}
+
+.folder-item:hover {
+  background-color: #302b39;
+}
+
+.folder-item.active {
+  background-color: #40344f;
+}
+
+.folder-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 9px 8px;
+  border: none;
+  background-color: transparent;
+  color: #d8c8ee;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.folder-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 4px;
+  border: none;
+  border-radius: 5px;
+  background-color: transparent;
+  color: #bcb2c9;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.folder-menu-button:hover {
+  background-color: #494052;
+  color: #e6e0ed;
+}
+
+.folder-menu {
+  position: absolute;
+  top: 34px;
+  right: 4px;
+  z-index: 10;
+  min-width: 130px;
+  padding: 5px;
+  border: 1px solid #494052;
+  border-radius: 8px;
+  background-color: #292530;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.folder-menu-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px;
+  border: none;
+  border-radius: 5px;
+  background-color: transparent;
+  color: #e6e0ed;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.folder-menu-option:hover {
+  background-color: #40344f;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.note-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 8px;
+  border: none;
+  border-radius: 7px;
+  background-color: transparent;
+  color: #d8c8ee;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.note-item:hover {
+  background-color: #302b39;
+}
+
+.note-item.active {
+  background-color: #40344f;
+  color: #c9aaff;
+}
+
+.note-item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-item-icon {
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  display: flex;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #393440;
+  flex-shrink: 0;
+}
+
+.footer-button {
+  flex: 1;
+  padding: 9px;
+  border: 1px solid #393440;
+  border-radius: 7px;
+  background-color: transparent;
+  color: #bcb2c9;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.footer-button:hover {
+  background-color: #302b39;
+  color: #e6e0ed;
+}
+
+/* Scrollbar para navegadores basados en WebKit */
+
+.folders-section::-webkit-scrollbar,
+.notes-section::-webkit-scrollbar {
+  width: 5px;
+}
+
+.folders-section::-webkit-scrollbar-thumb,
+.notes-section::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  background-color: #625473;
+}
+
+.folders-section::-webkit-scrollbar-track,
+.notes-section::-webkit-scrollbar-track {
+  background-color: transparent;
+}

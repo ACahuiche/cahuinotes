@@ -161,3 +161,40 @@
     line-height: 1.6;
   }
   
+  .note-folder-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    color: #958ba2;
+    font-size: 12px;
+  }
+  
+  .note-folder-selector select {
+    padding: 7px 12px;
+    border: 1px solid #49414f;
+    border-radius: 7px;
+    outline: none;
+    background-color: #36313d;
+    color: #d8c8ee;
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  
+  .note-folder-selector select:hover {
+    border-color: #7652aa;
+    background-color: #403849;
+  }
+  
+  .note-folder-selector select:focus {
+    border-color: #a17ad8;
+    box-shadow: 0 0 0 2px rgba(161, 122, 216, 0.15);
+  }
+  
+  .note-folder-selector select option {
+    background-color: #36313d;
+    color: #d8c8ee;
+  }
+
+  

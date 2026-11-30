@@ -1,4 +1,3 @@
-
 <section class="editor-container">
 
   @if (note(); as currentNote) {
@@ -34,6 +33,32 @@
     </header>
 
     <article class="editor-content">
+
+      <div class="note-folder-selector">
+
+        <label for="note-folder">
+          Carpeta
+        </label>
+
+        <select
+          id="note-folder"
+          [value]="currentNote.folderId ?? ''"
+          (change)="updateFolder($event)"
+        >
+
+          <option value="">
+            Sin carpeta
+          </option>
+
+          @for (folder of folders(); track folder.id) {
+            <option [value]="folder.id">
+              {{ folder.name }}
+            </option>
+          }
+
+        </select>
+
+      </div>
 
       <input
         type="text"

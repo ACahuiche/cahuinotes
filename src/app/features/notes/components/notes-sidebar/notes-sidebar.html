@@ -1,5 +1,4 @@
 <aside class="sidebar">
-
   <header class="sidebar-header">
     <div class="app-brand">
       <span class="brand-icon">✎</span>
@@ -21,36 +20,76 @@
 
   </section>
 
+  <section class="navigation-section">
+
+    <button class="navigation-item" [class.active]="selectedView() === 'all'" (click)="viewSelected.emit('all')">
+      <span>▤</span>
+      <span>Todas las notas</span>
+    </button>
+
+    <button class="navigation-item" [class.active]="selectedView() === 'unfiled'"
+      (click)="viewSelected.emit('unfiled')">
+      <span>📄</span>
+      <span>Sin carpeta</span>
+    </button>
+
+  </section>
+
   <section class="folders-section">
 
     <div class="section-header">
       <span>CARPETAS</span>
     </div>
-  
-    @if (folders().length === 0) {
-  
-      <div class="folder-placeholder">
-        <span>📁</span>
-        <span>Tus carpetas aparecerán aquí</span>
-      </div>
-  
+
+    @if (sortedFolders().length === 0) {
+
+    <div class="folder-placeholder">
+      <span>📁</span>
+      <span>Tus carpetas aparecerán aquí</span>
+    </div>
+
     } @else {
-  
-      <div class="folders-list">
-  
-        @for (folder of folders(); track folder.id) {
-  
-          <button class="folder-item">
-            <span>📁</span>
-            <span>{{ folder.name }}</span>
+
+    <div class="folders-list">
+
+      @for (folder of sortedFolders(); track folder.id) {
+
+      <div class="folder-item" [class.active]="selectedFolderId() === folder.id">
+
+        <button class="folder-select" (click)="folderSelected.emit(folder.id)">
+          <span>📁</span>
+          <span class="folder-name">{{ folder.name }}</span>
+        </button>
+
+        <button class="folder-menu-button" (click)="toggleFolderMenu(folder.id)">
+          ⋮
+        </button>
+
+        @if (openFolderMenuId() === folder.id) {
+
+        <div class="folder-menu">
+
+          <button class="folder-menu-option" (click)="folderRenameRequested.emit(folder.id); closeFolderMenu()">
+            ✎ Renombrar
           </button>
-  
+
+          <button class="folder-menu-option delete-option"
+            (click)="folderDeleteRequested.emit(folder.id); closeFolderMenu()">
+            🗑 Eliminar
+          </button>
+
+        </div>
+
         }
-  
+
       </div>
-  
+
+      }
+
+    </div>
+
     }
-  
+
   </section>
 
   <section class="notes-section">
@@ -93,14 +132,17 @@
 
   </section>
 
+
   <footer class="sidebar-footer">
 
-    <button class="footer-button">
+    <input #fileInput type="file" accept=".json,application/json" hidden (change)="onImportFileSelected($event)" />
+
+    <button class="footer-button" (click)="fileInput.click()">
       <span>⬇</span>
       Importar
     </button>
 
-    <button class="footer-button">
+    <button class="footer-button" (click)="exportRequested.emit()">
       <span>⬆</span>
       Exportar
     </button>
