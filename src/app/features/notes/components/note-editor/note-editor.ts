@@ -1,10 +1,11 @@
 import { Component, input, output, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Note } from '../../../../core/models/note.model';
 import { NoteFolder } from '../../../../core/models/note-folder.model';
 
 @Component({
   selector: 'app-note-editor',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './note-editor.html',
   styleUrl: './note-editor.css',
 })
@@ -35,11 +36,9 @@ export class NoteEditor {
     });
   }
 
-  updateFolder(event: Event): void {
-    const selectElement = event.target as HTMLSelectElement;
-
+  updateFolder(folderId: string): void {
     this.noteChange.emit({
-      folderId: selectElement.value || null,
+      folderId: folderId || null,
     });
   }
 
