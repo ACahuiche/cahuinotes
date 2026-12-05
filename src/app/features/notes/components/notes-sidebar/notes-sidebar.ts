@@ -12,6 +12,9 @@ import { NoteFolder } from '../../../../core/models/note-folder.model';
 export class NotesSidebar {
   notes = input<Note[]>([]);
   folders = input<NoteFolder[]>([]);
+  
+  sidebarPosition = input<'left' | 'right'>('left');
+  positionToggleRequested = output<void>();
 
   selectedNoteId = input<string | null>(null);
   selectedFolderId = input<string | null>(null);

@@ -1,9 +1,29 @@
-<aside class="sidebar">
+<aside class="sidebar" [class.sidebar-right]="sidebarPosition() === 'right'">
   <header class="sidebar-header">
+
     <div class="app-brand">
       <span class="brand-icon">✎</span>
       <h1>Cahui Notes</h1>
     </div>
+
+    <button
+      type="button"
+      class="position-toggle"
+      (click)="positionToggleRequested.emit()"
+      [attr.aria-label]="sidebarPosition() === 'left'
+        ? 'Mover sidebar a la derecha'
+        : 'Mover sidebar a la izquierda'"
+      [attr.aria-pressed]="sidebarPosition() === 'right'"
+      title="Cambiar posición de la sidebar"
+    >
+      <span
+        class="position-toggle-track"
+        [class.right]="sidebarPosition() === 'right'"
+      >
+        <span class="position-toggle-thumb"></span>
+      </span>
+    </button>
+
   </header>
 
   <section class="sidebar-actions">

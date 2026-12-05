@@ -12,3 +12,7 @@
   overflow: hidden;
   background-color: #24222b;
 }
+
+.notes-container.sidebar-right {
+  flex-direction: row-reverse;
+}
