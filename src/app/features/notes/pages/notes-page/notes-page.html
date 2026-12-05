@@ -1,4 +1,6 @@
-<main class="notes-container">
+<main class="notes-container"
+  class="notes-container"
+  [class.sidebar-right]="sidebarPosition() === 'right'">
 
   <app-notes-sidebar
   [notes]="filteredNotes()"
@@ -6,6 +8,8 @@
   [selectedNoteId]="selectedNoteId()"
   [selectedFolderId]="selectedFolderId()"
   [selectedView]="selectedView()"
+  [sidebarPosition]="sidebarPosition()"
+  (positionToggleRequested)="toggleSidebarPosition()"
   (newNoteRequested)="createNote()"
   (folderCreateRequested)="createFolder()"
   (noteSelected)="selectNote($event)"

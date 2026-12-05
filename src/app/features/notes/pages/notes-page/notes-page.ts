@@ -16,6 +16,8 @@ import { NotesStorage } from '../../../../core/services/notes-storage';
 })
 export class NotesPage {
   private readonly storageService: NotesStorage;
+  private readonly SIDEBAR_POSITION_KEY = 'cahui-notes-sidebar-position';
+  sidebarPosition = signal<'left' | 'right'>('left');
 
   notes = signal<Note[]>([]);
   folders = signal<NoteFolder[]>([]);
@@ -57,6 +59,12 @@ export class NotesPage {
 
     this.notes.set(data.notes);
     this.folders.set(data.folders);
+
+    const savedPosition = localStorage.getItem(this.SIDEBAR_POSITION_KEY);
+
+    if (savedPosition === 'right') {
+      this.sidebarPosition.set('right');
+    }
   }
 
   createNote(): void {
@@ -90,10 +98,10 @@ export class NotesPage {
       notes.map(note =>
         note.id === noteId
           ? {
-              ...note,
-              ...changes,
-              updatedAt: new Date().toISOString(),
-            }
+            ...note,
+            ...changes,
+            updatedAt: new Date().toISOString(),
+          }
           : note
       )
     );
@@ -322,5 +330,13 @@ export class NotesPage {
     });
 
     return validNotes && validFolders;
+  }
+
+  toggleSidebarPosition(): void {
+    const newPosition = this.sidebarPosition() === 'left' ? 'right' : 'left';
+  
+    this.sidebarPosition.set(newPosition);
+  
+    localStorage.setItem(this.SIDEBAR_POSITION_KEY, newPosition);
   }
 }
